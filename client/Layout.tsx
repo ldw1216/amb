@@ -51,7 +51,7 @@ class MyLayout extends Component<RouteComponentProps<{}>, {}> {
         return (
             <Layout style={{ minHeight: '100vh' }}>
                 <Header className="header">
-                    <Logo>好看阿米巴管理平台</Logo>
+                    <Logo>阿米巴管理平台</Logo>
                     <div style={{ float: 'left' }}>
                         <Menu
                             theme="dark"

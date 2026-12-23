@@ -41,7 +41,16 @@ app.use(async (ctx, next) => {
 });
 
 // middleware
-app.keys = ['some secret li amb'];
+const sessionKeys = process.env.SESSION_KEYS;
+if (!sessionKeys) {
+    if (process.env.NODE_ENV === 'production') {
+        throw new Error('SESSION_KEYS environment variable is required in production');
+    }
+    console.warn('SESSION_KEYS not set; using insecure dev-only session signing key');
+}
+app.keys = sessionKeys
+    ? sessionKeys.split(',').map((key) => key.trim()).filter(Boolean)
+    : ['dev-only-insecure-session-key'];
 app.use(session({
     key: 'koa:sess33', /** (string) cookie key (default is koa:sess) */
     maxAge: 86400000, /** (number) maxAge in ms (default is 1 days) */

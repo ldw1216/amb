@@ -18,7 +18,7 @@ class Edit extends Component<FormComponentProps> {
             this.props.form.setFieldsValue({
                 name: data.name,
                 account: data.account,
-                password: data.password || '111111',
+                password: store.selectedIndex > -1 ? undefined : '111111',
                 role: data.role,
                 groups: data.groups && data.groups.map((item: any) => item._id),
                 available: data.available === undefined ? true : data.available,
@@ -50,9 +50,9 @@ class Edit extends Component<FormComponentProps> {
                             <Input placeholder="请输入账号" />,
                         )}
                     </FormItem>
-                    <FormItem label={<span>密码 <Tooltip title="默认密码：111111"><Icon type="question-circle" /> </Tooltip></span>} {...formItemLayout} >
-                        {getFieldDecorator('password', { rules: [{ required: true, message: '此字段必填' }] })(
-                            <Input type="password" placeholder="请输入密码" />,
+                    <FormItem label={<span>密码 <Tooltip title={store.selectedIndex > -1 ? '留空则不修改密码' : '默认密码：111111'}><Icon type="question-circle" /> </Tooltip></span>} {...formItemLayout} >
+                        {getFieldDecorator('password', { rules: store.selectedIndex > -1 ? [] : [{ required: true, message: '此字段必填' }] })(
+                            <Input type="password" placeholder={store.selectedIndex > -1 ? '留空则不修改' : '请输入密码'} />,
                         )}
                     </FormItem>
                     <FormItem label="账号角色" {...formItemLayout} >

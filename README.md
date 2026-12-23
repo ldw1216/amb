@@ -1,10 +1,11 @@
-# 好看阿米巴管理系统
+# 阿米巴管理系统
 
 ## start
 1. 参考原型 ：http://www.pmdaniu.com/cloud/23651/34ea771de53143df5a5a1f14f6556dc2-10237/start.html
 2. 本项目依赖nodejs + react + mobx + mongodb 
-3. 数据库连接配置 可在/server/model/index.ts中配置数据库连接，也可使环境变量 MONGOOSE_URI 配置数据库连接
-4. 为了开发方便，本项目在window对象中增加了rootStore属性，可以在大多数文件中直接使用 window.rootStore 或 rootStore
+3. 数据库连接：环境变量 `MONGOOSE_URI`（默认 `mongodb://localhost:27017/amb`）
+4. 生产环境必须设置 `SESSION_KEYS`（逗号分隔，用于 koa-session 签名 cookie）
+5. 为了开发方便，本项目在window对象中增加了rootStore属性，可以在大多数文件中直接使用 window.rootStore 或 rootStore
 
 ## 项目目录结构
 

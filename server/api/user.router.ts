@@ -1,8 +1,11 @@
 import Router from 'koa-router';
 import { GroupModel } from 'model/group.model';
-import { getCurrentPeriod } from 'model/period.model';
 import { UserModel } from 'model/user.model';
+import { hashPassword, hashPasswordIfNeeded, verifyPassword } from '../lib/password';
+
 const router = new Router({ prefix: '/user' });
+
+const DEFAULT_PASSWORD = '111111';
 
 router.get('/', async (ctx) => {
     const condition = ctx.query.condition !== undefined ? JSON.parse(ctx.query.condition) || {} : {};
@@ -15,12 +18,17 @@ router.get('/', async (ctx) => {
 });
 
 router.post('/', async (ctx) => {
-    await new UserModel(ctx.request.body).save();
+    const body = { ...ctx.request.body } as any;
+    if (body.password) {
+        body.password = await hashPassword(body.password);
+    }
+    await new UserModel(body).save();
     ctx.body = { msg: '保存成功' };
 });
 
 router.get('/resetPassword/:id', async (ctx) => {
-    await UserModel.findOneAndUpdate(ctx.params.id, { password: '111111' });
+    const hashed = await hashPassword(DEFAULT_PASSWORD);
+    await UserModel.findOneAndUpdate(ctx.params.id, { password: hashed });
     ctx.body = { msg: '修改密码成功!' };
 });
 
@@ -32,10 +40,18 @@ router.get('/me', async (ctx) => {
 router.post('/password', async (ctx) => {
     const body = ctx.request.body as any;
     const data = await UserModel.findById(body._id) as any;
-    if (body.password !== data.password) return ctx.throw(400, '原密码输入错误！');
-    if (body.xpassword !== body.spassword) return ctx.throw(400, '两次新密码不一致！');
+    if (!data) {
+        return ctx.throw(400, '用户不存在');
+    }
+    const valid = await verifyPassword(body.password, data.password);
+    if (!valid) {
+        return ctx.throw(400, '原密码输入错误！');
+    }
+    if (body.xpassword !== body.spassword) {
+        return ctx.throw(400, '两次新密码不一致！');
+    }
     try {
-        await UserModel.findByIdAndUpdate(body._id, { password: body.xpassword });
+        await UserModel.findByIdAndUpdate(body._id, { password: await hashPassword(body.xpassword) });
     } catch (e) {
         return ctx.throw(400, '用户名或密码错误');
     }
@@ -43,7 +59,13 @@ router.post('/password', async (ctx) => {
 });
 
 router.post('/:id', async (ctx) => {
-    await UserModel.findByIdAndUpdate(ctx.params.id, ctx.request.body);
+    const body = { ...ctx.request.body } as any;
+    if (body.password) {
+        body.password = await hashPasswordIfNeeded(body.password);
+    } else {
+        delete body.password;
+    }
+    await UserModel.findByIdAndUpdate(ctx.params.id, body);
     ctx.body = { msg: '保存成功' };
 });
 export default router;

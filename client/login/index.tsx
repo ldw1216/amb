@@ -29,9 +29,9 @@ export default class extends Component<RouteComponentProps<{}>> {
         return (
             <div style={{ background: '#f5f7f9', position: 'absolute', height: '100%', width: '100%', display: 'flex' }}>
                 <div style={{ width: 320, margin: 'auto' }}>
-                    <header style={{ background: '#324157', height: 60, padding: 12, textAlign: 'center' }}><img style={{ height: 36 }} src="//m-res.levect.com/img/192x192.png" /></header>
+                    <header style={{ background: '#324157', height: 60, padding: 12, textAlign: 'center', color: '#fff', fontSize: 18, lineHeight: '36px' }}>阿米巴管理平台</header>
                     <div style={{ padding: 15, background: 'white' }}>
-                        <h4 style={{ textAlign: 'center', color: '#656565' }}>欢迎登录好看阿米巴系统</h4>
+                        <h4 style={{ textAlign: 'center', color: '#656565' }}>欢迎登录</h4>
                         <div style={{ margin: '20px 0' }}>
                             <Input value={this.data.account} onChange={(e) => this.data.account = e.target.value} placeholder="用户名" />
                         </div>
@@ -40,9 +40,6 @@ export default class extends Component<RouteComponentProps<{}>> {
                         </div>
                         <div style={{ margin: '20px 0' }}>
                             <Button onClick={this.submit} style={{ width: '100%' }} type="primary" >登录</Button>
-                        </div>
-                        <div style={{ textAlign: 'center', padding: 10 }}>
-                            created by levect.com
                         </div>
                     </div>
                 </div>

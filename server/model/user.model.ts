@@ -12,7 +12,7 @@ const schema = new Schema({
     available: { type: Boolean, default: true, cn: '状态' },
     extranet: { type: Boolean, default: true, cn: '外网权限' },
     removed: { type: Boolean, default: false },
-    password: { type: String, default: '111111' },
+    password: { type: String, required: true },
     remark: String,
 }, { timestamps: true, toJSON: { virtuals: true } });
 
